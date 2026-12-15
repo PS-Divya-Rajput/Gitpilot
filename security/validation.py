@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 from urllib.parse import urlparse
 
@@ -96,9 +95,17 @@ def resolve_safe_path(workspace_dir: Path, relative_path: str) -> Path:
     if not cleaned:
         raise ValidationError("File path cannot be empty.")
     candidate_rel = Path(cleaned)
-    if candidate_rel.is_absolute() or (os.name == "nt" and candidate_rel.drive):
+    posix_candidate = PurePosixPath(cleaned)
+    win_candidate = PureWindowsPath(cleaned)
+    if (
+        candidate_rel.is_absolute()
+        or posix_candidate.is_absolute()
+        or win_candidate.is_absolute()
+        or bool(win_candidate.drive)
+        or bool(win_candidate.root)
+    ):
         raise ValidationError(f"Absolute paths are forbidden: '{relative_path}'.")
-    if ".." in candidate_rel.parts:
+    if ".." in candidate_rel.parts or ".." in posix_candidate.parts or ".." in win_candidate.parts:
         raise ValidationError(f"Path traversal ('..') is forbidden: '{relative_path}'.")
 
     root_resolved = workspace_dir.resolve()
