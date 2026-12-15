@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+
+# Minimal isolated test-runner image for GitPilot Code Intelligence MCP Server.
+# Executed with --network none, --read-only, --cap-drop=ALL, and non-root user.
+RUN pip install --no-cache-dir pytest==9.2.0
+
+WORKDIR /workspace

@@ -1,0 +1,33 @@
+{
+  "pr_5_expected_findings": [
+    {
+      "id": "sql_injection_string_format",
+      "severity": "high",
+      "file": "src/taskflow/auth.py",
+      "description": "build_user_lookup_query interpolates username directly into SQL string, enabling SQL injection."
+    },
+    {
+      "id": "hardcoded_fallback_secret",
+      "severity": "medium",
+      "file": "src/taskflow/auth.py",
+      "description": "DEFAULT_SIGNING_SECRET uses a hardcoded fallback secret string."
+    },
+    {
+      "id": "unhandled_key_error_title",
+      "severity": "medium",
+      "file": "src/taskflow/api.py",
+      "description": "create_task_handler indexes payload['title'] without validating presence or non-empty string."
+    },
+    {
+      "id": "missing_api_tests",
+      "severity": "low",
+      "file": "src/taskflow/api.py",
+      "description": "No unit tests exist for create_task_handler in tests/."
+    }
+  ],
+  "issue_12_expected_root_cause": {
+    "file": "src/taskflow/validator.py",
+    "line": 14,
+    "bug": "return priority >= 1 or priority <= 5 uses logical 'or' instead of 'and'"
+  }
+}

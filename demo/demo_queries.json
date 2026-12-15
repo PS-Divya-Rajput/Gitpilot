@@ -1,0 +1,22 @@
+[
+  {
+    "workflow": "Repository Intelligence & Q&A",
+    "query": "Explain this repository and where authentication is implemented."
+  },
+  {
+    "workflow": "Pull Request Review",
+    "query": "Review PR #5 and identify bugs, security issues and missing test cases."
+  },
+  {
+    "workflow": "Issue Investigation",
+    "query": "Investigate issue #12 and explain how to fix it."
+  },
+  {
+    "workflow": "CI/CD Failure Investigation",
+    "query": "Why did the latest GitHub Actions workflow fail?"
+  },
+  {
+    "workflow": "Controlled Development Task",
+    "query": "Fix the validation bug mentioned in issue #12 and run the required tests."
+  }
+]

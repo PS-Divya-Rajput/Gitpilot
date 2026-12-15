@@ -1,0 +1,1 @@
+"""GitPilot application package."""

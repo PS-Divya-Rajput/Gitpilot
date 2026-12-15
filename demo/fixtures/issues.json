@@ -1,0 +1,30 @@
+[
+  {
+    "number": 12,
+    "title": "validate_priority accepts out-of-range integers like 0, -2, and 99",
+    "state": "open",
+    "user": "priya-qa",
+    "labels": ["bug", "validation", "high-priority"],
+    "created_at": "2026-12-10T08:40:00Z",
+    "body": "Calling `validate_priority(99)` or `validate_priority(-2)` returns `True` instead of `False`. Expected valid range is 1 through 5 inclusive, as tested in `tests/test_validator.py`.",
+    "html_url": "https://github.com/gitpilot-demo/sample-app/issues/12",
+    "comments": [
+      {
+        "user": "alex-dev",
+        "created_at": "2026-12-10T09:15:00Z",
+        "body": "Likely a boolean operator bug in `src/taskflow/validator.py` inside `validate_priority`."
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Add edge-case guard when create_task_handler receives missing title",
+    "state": "open",
+    "user": "sam-ops",
+    "labels": ["enhancement", "api"],
+    "created_at": "2026-12-08T16:00:00Z",
+    "body": "`create_task_handler` raises an unhandled KeyError when `title` is missing or whitespace-only.",
+    "html_url": "https://github.com/gitpilot-demo/sample-app/issues/11",
+    "comments": []
+  }
+]

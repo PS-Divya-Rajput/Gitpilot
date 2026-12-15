@@ -1,0 +1,13 @@
+{
+  "owner": "gitpilot-demo",
+  "name": "sample-app",
+  "full_name": "gitpilot-demo/sample-app",
+  "description": "TaskFlow Lite — demonstration Python repository for GitPilot MCP intelligence, PR review, and controlled fixes.",
+  "language": "Python",
+  "default_branch": "main",
+  "html_url": "https://github.com/gitpilot-demo/sample-app",
+  "open_issues_count": 3,
+  "stargazers_count": 42,
+  "forks_count": 7,
+  "private": false
+}

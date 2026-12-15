@@ -1,0 +1,44 @@
+name: GitPilot CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-security-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run Ruff lint checks
+        run: ruff check app mcp_client mcp_servers security frontend evaluation tests scripts
+
+      - name: Run Bandit security scan
+        run: bandit -r app mcp_client mcp_servers security -ll -q
+
+      - name: Run MCP protocol smoke test
+        run: python scripts/smoke_test.py
+
+      - name: Run Pytest suite with coverage
+        run: |
+          python -m pytest tests/ -v --cov=app --cov=mcp_client --cov=security --cov=mcp_servers --cov-report=term-missing
+
+      - name: Run offline deterministic MCP evaluation
+        run: python -m evaluation.evaluate

@@ -1,0 +1,24 @@
+[
+  {
+    "run_id": 1042,
+    "name": "CI / Unit Tests & Lint",
+    "head_branch": "main",
+    "head_sha": "a1b2c3d4e5f6",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-10T14:25:00Z",
+    "html_url": "https://github.com/gitpilot-demo/sample-app/actions/runs/1042",
+    "jobs": [
+      {
+        "id": 5001,
+        "name": "pytest (ubuntu-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-10T14:25:10Z",
+        "completed_at": "2026-12-10T14:25:42Z",
+        "failed_steps": ["Run unit tests"],
+        "log_excerpt": "============================= test session starts ==============================\ncollected 6 items\n\ntests/test_auth.py ..                                                    [ 33%]\ntests/test_validator.py .F..                                             [100%]\n\n=================================== FAILURES ===================================\n____________________ test_validate_priority_rejects_out_of_range _____________________\n\n    def test_validate_priority_rejects_out_of_range() -> None:\n>       assert validate_priority(0) is False\nE       AssertionError: assert True is False\nE        +  where True = validate_priority(0)\n\ntests/test_validator.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_validator.py::test_validate_priority_rejects_out_of_range - AssertionError: assert True is False\n1 failed, 5 passed in 0.14s"
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "number": 5,
+    "title": "feat: add user lookup helper and task creation endpoint",
+    "state": "open",
+    "user": "alex-dev",
+    "created_at": "2026-12-09T10:15:00Z",
+    "updated_at": "2026-12-10T14:20:00Z",
+    "base_branch": "main",
+    "head_branch": "feat/user-lookup-api",
+    "body": "Adds `build_user_lookup_query` in `src/taskflow/auth.py` and `create_task_handler` in `src/taskflow/api.py` to support task submission.",
+    "changed_files": 2,
+    "additions": 34,
+    "deletions": 2,
+    "review_status": "COMMENTED",
+    "ci_status": "failure",
+    "html_url": "https://github.com/gitpilot-demo/sample-app/pull/5",
+    "files": [
+      {
+        "filename": "src/taskflow/auth.py",
+        "status": "modified",
+        "additions": 14,
+        "deletions": 0,
+        "patch": "@@ -10,6 +10,12 @@ import hmac\n import os\n \n+DEFAULT_SIGNING_SECRET = \"taskflow-dev-secret-do-not-use-in-prod\"\n+\n def get_signing_secret() -> str:\n     return os.getenv(\"TASKFLOW_SECRET\", DEFAULT_SIGNING_SECRET)\n+\n+def build_user_lookup_query(username: str) -> str:\n+    return f\"SELECT id, username, role FROM users WHERE username = '{username}'\"\n"
+      },
+      {
+        "filename": "src/taskflow/api.py",
+        "status": "added",
+        "additions": 20,
+        "deletions": 2,
+        "patch": "@@ -1,0 +1,22 @@\n+def create_task_handler(payload: dict[str, Any]) -> dict[str, Any]:\n+    title = payload[\"title\"]\n+    owner_email = payload.get(\"owner_email\", \"\")\n+    priority = payload.get(\"priority\", 3)\n+    if not validate_priority(priority):\n+        raise ValueError(f\"Invalid priority: {priority}. Must be between 1 and 5.\")\n+    if owner_email and not validate_email(owner_email):\n+        raise ValueError(f\"Invalid owner_email: {owner_email}\")\n+    return {\"status\": \"accepted\", \"title\": title, \"priority\": priority, \"owner_email\": owner_email}\n"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "docs: document TaskFlow modules in README",
+    "state": "closed",
+    "user": "priya-qa",
+    "created_at": "2026-12-05T09:00:00Z",
+    "updated_at": "2026-12-06T11:30:00Z",
+    "base_branch": "main",
+    "head_branch": "docs/readme-update",
+    "body": "Updates README with module overview.",
+    "changed_files": 1,
+    "additions": 10,
+    "deletions": 1,
+    "review_status": "APPROVED",
+    "ci_status": "success",
+    "html_url": "https://github.com/gitpilot-demo/sample-app/pull/4",
+    "files": []
+  }
+]

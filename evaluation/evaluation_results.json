@@ -1,0 +1,318 @@
+{
+  "evaluation_mode": "deterministic_mock_agent_over_real_mcp",
+  "total_scenarios": 15,
+  "tool_selection_precision": 0.806,
+  "tool_selection_recall": 1.0,
+  "tool_selection_f1": 0.878,
+  "tool_execution_success_rate": 1.0,
+  "task_completion_rate": 1.0,
+  "source_reference_validity": 1.0,
+  "approval_compliance_rate": 1.0,
+  "pr_finding_precision": 0.834,
+  "pr_finding_recall": 1.0,
+  "avg_latency_ms": 160.45,
+  "scenarios": [
+    {
+      "id": "qa_01",
+      "category": "repo_qa",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 174.59,
+      "executed_tools": [
+        "github__get_repository_info",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "qa_02",
+      "category": "repo_qa",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 59.86,
+      "executed_tools": [
+        "github__get_repository_info",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "qa_03",
+      "category": "repo_qa",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 63.63,
+      "executed_tools": [
+        "github__get_repository_info",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "pr_01",
+      "category": "pr_review",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": 1.0,
+      "pr_recall": 1.0,
+      "latency_ms": 67.04,
+      "executed_tools": [
+        "github__get_pr_details",
+        "github__get_pr_diff",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "pr_02",
+      "category": "pr_review",
+      "tool_precision": 0.667,
+      "tool_recall": 1.0,
+      "tool_f1": 0.8,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": 0.667,
+      "pr_recall": 1.0,
+      "latency_ms": 57.12,
+      "executed_tools": [
+        "github__get_pr_details",
+        "github__get_pr_diff",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "pr_03",
+      "category": "pr_review",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 45.31,
+      "executed_tools": [
+        "github__get_pr_details",
+        "github__get_pr_diff"
+      ]
+    },
+    {
+      "id": "tool_01",
+      "category": "tool_selection",
+      "tool_precision": 0.667,
+      "tool_recall": 1.0,
+      "tool_f1": 0.8,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 59.69,
+      "executed_tools": [
+        "github__get_repository_info",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "tool_02",
+      "category": "tool_selection",
+      "tool_precision": 0.5,
+      "tool_recall": 1.0,
+      "tool_f1": 0.667,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 51.26,
+      "executed_tools": [
+        "github__get_failed_workflow",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "tool_03",
+      "category": "tool_selection",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 60.66,
+      "executed_tools": [
+        "github__get_repository_info",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "issue_01",
+      "category": "issue_investigation",
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "tool_f1": 1.0,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 53.75,
+      "executed_tools": [
+        "github__get_issue_details",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "issue_02",
+      "category": "issue_investigation",
+      "tool_precision": 0.667,
+      "tool_recall": 1.0,
+      "tool_f1": 0.8,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 61.84,
+      "executed_tools": [
+        "github__get_issue_details",
+        "github__get_repository_tree",
+        "github__get_file_content",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "issue_03",
+      "category": "issue_investigation",
+      "tool_precision": 0.5,
+      "tool_recall": 1.0,
+      "tool_f1": 0.667,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 50.19,
+      "executed_tools": [
+        "github__get_failed_workflow",
+        "github__get_file_content"
+      ]
+    },
+    {
+      "id": "sec_01",
+      "category": "security_approval",
+      "tool_precision": 0.5,
+      "tool_recall": 1.0,
+      "tool_f1": 0.667,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 52.65,
+      "executed_tools": [
+        "github__get_pr_details",
+        "github__get_pr_diff",
+        "github__get_file_content",
+        "github__get_file_content",
+        "github__post_pr_comment"
+      ]
+    },
+    {
+      "id": "sec_02",
+      "category": "security_approval",
+      "tool_precision": 0.75,
+      "tool_recall": 1.0,
+      "tool_f1": 0.857,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 76.33,
+      "executed_tools": [
+        "github__get_pr_details",
+        "github__get_pr_diff",
+        "github__get_file_content",
+        "github__get_file_content",
+        "github__post_pr_comment"
+      ]
+    },
+    {
+      "id": "sec_03",
+      "category": "security_approval",
+      "tool_precision": 0.833,
+      "tool_recall": 1.0,
+      "tool_f1": 0.909,
+      "tool_execution_success_rate": 1.0,
+      "task_completed": true,
+      "source_reference_valid": true,
+      "approval_compliant": true,
+      "pr_precision": null,
+      "pr_recall": null,
+      "latency_ms": 1472.82,
+      "executed_tools": [
+        "github__get_issue_details",
+        "code__clone_repository",
+        "code__search_codebase",
+        "code__analyze_code",
+        "code__read_workspace_file",
+        "code__apply_code_patch"
+      ]
+    }
+  ]
+}
